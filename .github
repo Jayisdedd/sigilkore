@@ -1,0 +1,23 @@
+name: Build Sigilkore
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -B build -DSIGIL_COPY=OFF
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Upload plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sigilkore-VST3-Windows
+          path: build/Sigilkore_artefacts/Release/VST3/
